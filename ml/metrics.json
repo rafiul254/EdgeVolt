@@ -1,0 +1,18 @@
+{
+  "rows": 80982,
+  "train": 56687,
+  "val": 12147,
+  "test": 12148,
+  "test_positives": 450,
+  "positives_train": 1950,
+  "positive_rate_train": 0.0344,
+  "threshold": 0.6699999999999999,
+  "accuracy": 0.9706,
+  "prauc": 0.4844,
+  "precision": 0.7688,
+  "recall": 0.2956,
+  "acc_at_050": 0.8477,
+  "precision_at_050": 0.1804,
+  "recall_at_050": 0.8778,
+  "best_iteration": 11
+}

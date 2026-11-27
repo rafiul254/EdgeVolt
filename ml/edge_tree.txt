@@ -1,0 +1,9 @@
+|--- v_now <= 201.57
+|   |--- v_now <= 99.54
+|   |   |--- class: 2
+|   |--- v_now >  99.54
+|   |   |--- class: 1
+|--- v_now >  201.57
+|   |--- class: 0
+
+train accuracy: 1.0000

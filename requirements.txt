@@ -1,0 +1,14 @@
+# EdgeVolt backend + ML + dashboard dependencies
+paho-mqtt>=2.0,<3
+influxdb-client>=1.40
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+xgboost>=2.0
+joblib>=1.3
+requests>=2.31
+streamlit>=1.35
+matplotlib>=3.8
+pytest>=8

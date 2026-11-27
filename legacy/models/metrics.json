@@ -1,0 +1,35 @@
+{
+  "threshold": 0.38,
+  "always_no_baseline_accuracy": 0.9308214217084744,
+  "cv_accuracy": 0.9444846970643348,
+  "cv_auc": 0.8772403511782202,
+  "test_accuracy": 0.9563494996378472,
+  "test_balanced_accuracy": 0.7496819625422474,
+  "test_precision": 0.7835796387520525,
+  "test_recall": 0.5098290598290598,
+  "test_f1": 0.6177346278317152,
+  "test_auc": 0.8680198129460488,
+  "confusion": [
+    [
+      62312,
+      659
+    ],
+    [
+      2294,
+      2386
+    ]
+  ],
+  "positive_rate": 0.0853798395716713,
+  "n_features": 85,
+  "params": {
+    "n_estimators": 400,
+    "max_depth": 6,
+    "learning_rate": 0.08,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 3,
+    "tree_method": "hist",
+    "n_jobs": -1
+  },
+  "note": "SYNTHETIC data: numbers reflect the simulator assumptions, not real-grid performance"
+}
