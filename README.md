@@ -1,33 +1,62 @@
 <div align="center">
 
+<img src="docs/img/banner.jpg" alt="EdgeVolt — edge-intelligent load-shedding prediction and power-quality monitoring" width="100%"/>
+
+<sub><i>Concept illustration — the dashboard values shown are mock data. Real hardware photo below.</i></sub>
+
+<br/>
+
 # ⚡ EdgeVolt
 
-**Edge-intelligent load-shedding prediction and real-time power-quality monitoring for micro-level distribution grids in Bangladesh**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Firmware](https://img.shields.io/badge/ESP32-PlatformIO-orange)
-![Status](https://img.shields.io/badge/status-research%20prototype-yellow)
+### Edge-intelligent load-shedding prediction and real-time power-quality monitoring<br/>for micro-level distribution grids in Bangladesh
 
 *A ≈ BDT 2,000 (~USD 17) ESP32 node that raises alerts **offline, on-device**, plus a server-side model that forecasts outages **30 minutes ahead**.*
 
-Extended abstract accepted at the **IEEE Computer Society Bangladesh Chapter Symposium 2026**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-PlatformIO-E7352C?logo=espressif&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-ML-189ABF)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![MQTT](https://img.shields.io/badge/MQTT-Mosquitto-660066?logo=mqtt&logoColor=white)
+![InfluxDB](https://img.shields.io/badge/InfluxDB-2.x-22ADF6?logo=influxdb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+![Status](https://img.shields.io/badge/status-research%20prototype-F4A300)
+
+**🏆 Extended abstract accepted at the IEEE Computer Society Bangladesh Chapter Symposium 2026**
+
+[Why](#why-edgevolt) · [How it works](#how-it-works--edge-intelligence) · [Hardware](#hardware) · [Results](#results-simulated-benchmark) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
 </div>
+
+---
+
+## At a glance
+
+| 💰 Cost | ⏱️ Forecast horizon | 🧠 Edge alert latency | 📈 Benchmark |
+|:---:|:---:|:---:|:---:|
+| **≈ BDT 2,000**<br/>(~USD 17 / node) | **30 min** ahead<br/>(≈ 13 min lead on gradual events) | **< 1 s**, works **offline** | **92 events**, 60 days<br/>PR-AUC **0.484** (≈ 13× random) |
 
 > **Project status — please read.** The software pipeline is complete and verified end-to-end. All
 > machine-learning results below come from a **60-day simulated benchmark**; they validate the method,
 > **not** real-grid performance. The hardware node is assembled; calibration and live data collection
 > are in progress.
 
----
+| Area | Status |
+|---|---|
+| Edge firmware (sampling, RMS, offline alerts, MQTT) | ✅ done |
+| Backend, dashboard, replay demo, REST API | ✅ done |
+| ML pipeline (leakage-safe, chronological) on simulated data | ✅ done |
+| Hardware prototype assembled | ✅ done |
+| Calibration & safe mains enclosure | 🔄 in progress |
+| ~1 month of real labelled data, retraining | ⏭️ next ([plan](docs/ROADMAP.md)) |
 
 ## Table of contents
 1. [Why EdgeVolt?](#why-edgevolt)
 2. [Features](#features)
 3. [How it works — edge intelligence](#how-it-works--edge-intelligence)
-4. [Results (simulated benchmark)](#results-simulated-benchmark)
-5. [Hardware](#hardware)
+4. [Hardware](#hardware)
+5. [Results (simulated benchmark)](#results-simulated-benchmark)
 6. [Quick start](#quick-start)
 7. [REST API](#rest-api)
 8. [Repository structure](#repository-structure)
@@ -88,6 +117,32 @@ flowchart LR
 needs 54 features built from up to 60 min of history, which is too heavy for an ESP32. *Train big in the cloud,
 run small at the edge.*
 
+## Hardware
+
+### The real prototype
+
+<p align="center"><img src="docs/img/prototype_annotated.jpg" width="75%" alt="Annotated photo of the real EdgeVolt bench prototype"/></p>
+
+<sub><b>Bench prototype, work in progress.</b> It is not a certified mains installation — see <a href="#safety">Safety</a>.
+Calibration and an enclosed, fused mains-side adapter are still to be completed.</sub>
+
+| Part | Role | Notes |
+|---|---|---|
+| ESP32-WROOM-32 DevKit V1 | Controller | Analog inputs on **ADC1** only (ADC2 is unusable with WiFi) |
+| ZMPT101B | AC voltage | Connected **in parallel** across live/neutral |
+| SCT-013-030 (30 A : 1 V) | AC current | **Built-in burden** → no external burden resistor; clamp **one** conductor |
+| DHT22 | Temp / humidity | GPIO 4 |
+| Active buzzer + red/green LEDs | Local alerts | GPIO 25 / 26 / 27 (220 Ω for LEDs) |
+| 5 V power bank | Supply | Survives load shedding |
+
+Estimated node cost ≈ BDT 2,000 (ESP32 450, ZMPT101B 450, CT 350, DHT22 250, wiring 500) — a planning estimate, not audited spend.
+
+**Pin map:** `GPIO34` ← ZMPT101B OUT · `GPIO35` ← CT bias node J · `GPIO4` ← DHT22 · `GPIO25` buzzer · `GPIO26` red · `GPIO27` green.
+
+<p align="center"><img src="docs/img/ct_interface_sct013_030.png" width="80%" alt="SCT-013-030 current interface"/></p>
+
+Full wiring tables, bias network, calibration and bring-up order: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
+
 ## Results (simulated benchmark)
 
 Benchmark: 60 days, 1-min resolution, **92 labelled events** (60 gradual with a voltage precursor, 32 sudden).
@@ -109,31 +164,12 @@ already scores 96.3 %), so precision / recall / PR-AUC are reported.
   <img src="figures/feature_importance.png" width="48%" alt="Top XGBoost features"/>
 </p>
 
-## Hardware
-
-| Part | Role | Notes |
-|---|---|---|
-| ESP32-WROOM-32 DevKit V1 | Controller | Analog inputs on **ADC1** only (ADC2 is unusable with WiFi) |
-| ZMPT101B | AC voltage | Connected **in parallel** across live/neutral |
-| SCT-013-030 (30 A : 1 V) | AC current | **Built-in burden** → no external burden resistor; clamp **one** conductor |
-| DHT22 | Temp / humidity | GPIO 4 |
-| Active buzzer + red/green LEDs | Local alerts | GPIO 25 / 26 / 27 (220 Ω for LEDs) |
-| 5 V power bank | Supply | Survives load shedding |
-
-Estimated node cost ≈ BDT 2,000 (ESP32 450, ZMPT101B 450, CT 350, DHT22 250, wiring 500) — a planning estimate, not audited spend.
-
-Pin map: `GPIO34` ← ZMPT101B OUT · `GPIO35` ← CT bias node J · `GPIO4` ← DHT22 · `GPIO25` buzzer · `GPIO26` red · `GPIO27` green.
-
-<p align="center"><img src="docs/img/ct_interface_sct013_030.png" width="80%" alt="SCT-013-030 current interface"/></p>
-
-Full wiring tables, bias network, calibration and bring-up order: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
-
 ## Quick start
 
 ### A. Demo without hardware (≈ 5 min)
 
 ```bash
-git clone https://github.com/<your-username>/edgevolt.git && cd edgevolt
+git clone https://github.com/rafiul254/EdgeVolt.git && cd EdgeVolt
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -141,14 +177,15 @@ uvicorn backend.main:app --port 8000                      # terminal 1 (falls ba
 streamlit run dashboard/app.py                            # terminal 2 -> http://localhost:8501
 ```
 
-Replay demo: *Prediction* tab → replay at `2026-10-30 20:41:00` → **P ≈ 0.72, ALERT**, ≈ 15 min before the simulated outage at 20:56
+**Replay demo:** *Prediction* tab → replay at `2026-10-30 20:41:00` → **P ≈ 0.72, ALERT**, ≈ 15 min before the simulated outage at 20:56
 (voltage already sagging at ≈ 213 V).
 
 ```bash
 curl "http://localhost:8000/predict/node1?at=2026-10-30T20:41:00"
 ```
 
-### B. Full stack with hardware
+<details>
+<summary><b>B. Full stack with hardware</b></summary>
 
 ```bash
 docker compose up -d                       # Mosquitto :1883 + InfluxDB :8086
@@ -163,13 +200,18 @@ streamlit run dashboard/app.py
 > anonymous access. Change them (and enable MQTT auth/TLS) before exposing anything beyond your LAN.
 > Backend settings can be overridden with `INFLUX_URL`, `INFLUX_TOKEN`, `INFLUX_ORG`, `INFLUX_BUCKET`, `MQTT_HOST`, `MQTT_PORT`.
 
-### C. Retrain (works on real data unchanged)
+</details>
+
+<details>
+<summary><b>C. Retrain (works on real data unchanged)</b></summary>
 
 ```bash
 python ml/make_synthetic.py      # or place a real 1-min CSV in ml/data/
 python ml/train_xgboost.py       # -> ml/metrics.json, ml/deploy_config.json, model files
 python ml/train_edge_tree.py     # -> edge_tree.txt (copy thresholds into firmware)
 ```
+
+</details>
 
 ## REST API
 
@@ -185,7 +227,7 @@ python ml/train_edge_tree.py     # -> edge_tree.txt (copy thresholds into firmwa
 ## Repository structure
 
 ```
-edgevolt/
+EdgeVolt/
 ├── firmware/            ESP32 PlatformIO project (include/secrets.example.h)
 ├── backend/             FastAPI service + MQTT→InfluxDB subscriber
 ├── dashboard/           Streamlit app (5 tabs, demo mode)
@@ -196,17 +238,21 @@ edgevolt/
 ├── mosquitto/           broker config
 ├── report/              IEEE-style progress report (LaTeX source)
 ├── legacy/              superseded first-build files (not used)
+├── tests/               API smoke tests (pytest)
 └── docker-compose.yml   Mosquitto + InfluxDB 2.7
 ```
 
 ## Roadmap
 
-1. Calibrate the node (voltage factor, current noise floor) against a reference meter.
-2. Collect **~1 month of live 1 Hz data** with labelled load-shedding events.
-3. Retrain on real data, compare against a time-of-day baseline, report event-level metrics.
-4. Hardening: NTP timestamps, flash buffering during outages, MQTT auth/TLS, enclosed fused mains adapter.
-5. Multi-node deployment and feeder-level correlation.
+- [x] Edge firmware, backend, dashboard, leakage-safe ML pipeline
+- [x] Hardware prototype assembled
+- [ ] Calibrate the node (voltage factor, current noise floor) against a reference meter
+- [ ] Collect **~1 month of live 1 Hz data** with labelled load-shedding events
+- [ ] Retrain on real data, compare against a time-of-day baseline, report event-level metrics
+- [ ] Hardening: NTP timestamps, flash buffering during outages, MQTT auth/TLS, enclosed fused mains adapter
+- [ ] Multi-node deployment and feeder-level correlation
 
+Details and the data-collection protocol: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
 
 ## Limitations
 
@@ -225,8 +271,7 @@ If you are unsure, have a qualified electrician build and inspect the mains adap
 
 ## Authors, citation, license
 
-**Authors:** Md. Rafiul Islam,
-Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh (UFTB).
+**Authors:** Md. Rafiul Islam, Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh (UFTB).
 
 ```bibtex
 @misc{edgevolt2026,
@@ -237,4 +282,5 @@ Department of Internet of Things and Robotics Engineering, University of Frontie
   url    = {https://github.com/rafiul254/EdgeVolt}
 }
 ```
+
 Released under the [MIT License](LICENSE). Questions or ideas? Open a GitHub Issue.
