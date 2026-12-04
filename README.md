@@ -51,7 +51,7 @@
 
 <p align="center">
   <a href="docs/img/poster.png">
-    <img src="docs/img/poster.png" width="85%" alt="EdgeVolt research poster — problem, architecture, methodology, prototype, results and next steps"/>
+    <img src="docs/img/poster_preview.png" width="85%" alt="EdgeVolt research poster — problem, architecture, methodology, prototype, results and next steps"/>
   </a>
 </p>
 
