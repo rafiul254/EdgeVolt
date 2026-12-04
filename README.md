@@ -4,15 +4,20 @@
 
 <sub><i>Concept illustration — the dashboard values shown are mock data. Real hardware photo below.</i></sub>
 
-<br/>
+<br/><br/>
 
 # ⚡ EdgeVolt
 
 ### Edge-intelligent load-shedding prediction and real-time power-quality monitoring<br/>for micro-level distribution grids in Bangladesh
 
-*A ≈ BDT 2,000 (~USD 17) ESP32 node that raises alerts **offline, on-device**, plus a server-side model that forecasts outages **30 minutes ahead**.*
+*A ≈ BDT 2,000 (~USD 17) ESP32 node that raises alerts **offline, on-device**,<br/>plus a server-side model that forecasts outages **30 minutes ahead**.*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+<br/>
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/status-research%20prototype-F4A300?style=for-the-badge)](#project-status)
+[![IEEE CS BD](https://img.shields.io/badge/IEEE%20CS%20BD%20Symposium%202026-extended%20abstract%20accepted-00629B?style=for-the-badge&logo=ieee&logoColor=white)](#authors-citation-license)
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-PlatformIO-E7352C?logo=espressif&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -21,37 +26,63 @@
 ![MQTT](https://img.shields.io/badge/MQTT-Mosquitto-660066?logo=mqtt&logoColor=white)
 ![InfluxDB](https://img.shields.io/badge/InfluxDB-2.x-22ADF6?logo=influxdb&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
-![Status](https://img.shields.io/badge/status-research%20prototype-F4A300)
 
-**🏆 Extended abstract accepted at the IEEE Computer Society Bangladesh Chapter Symposium 2026**
+<br/>
 
-[Why](#why-edgevolt) · [How it works](#how-it-works--edge-intelligence) · [Hardware](#hardware) · [Results](#results-simulated-benchmark) · [Quick start](#quick-start) · [Roadmap](#roadmap)
+**[📰 Read the Medium article](#-read-the-article)** &nbsp;·&nbsp; **[🖼️ View the poster](#-research-poster)** &nbsp;·&nbsp; **[🚀 Quick start](#quick-start)** &nbsp;·&nbsp; **[🔌 Hardware](#hardware)** &nbsp;·&nbsp; **[📊 Results](#results-simulated-benchmark)**
+
+<sub>Developed by <b><a href="https://github.com/rafiul254">Md. Rafiul Islam</a></b> · Dept. of IoT &amp; Robotics Engineering, University of Frontier Technology, Bangladesh (UFTB)</sub>
 
 </div>
 
 ---
 
-## At a glance
+## ✨ At a glance
+
+<div align="center">
 
 | 💰 Cost | ⏱️ Forecast horizon | 🧠 Edge alert latency | 📈 Benchmark |
 |:---:|:---:|:---:|:---:|
 | **≈ BDT 2,000**<br/>(~USD 17 / node) | **30 min** ahead<br/>(≈ 13 min lead on gradual events) | **< 1 s**, works **offline** | **92 events**, 60 days<br/>PR-AUC **0.484** (≈ 13× random) |
 
-> **Project status — please read.** The software pipeline is complete and verified end-to-end. All
-> machine-learning results below come from a **60-day simulated benchmark**; they validate the method,
-> **not** real-grid performance. The hardware node is assembled; calibration and live data collection
-> are in progress.
+</div>
+
+## 🖼️ Research poster
+
+<p align="center">
+  <a href="docs/img/poster.png">
+    <img src="docs/img/poster.png" width="85%" alt="EdgeVolt research poster — problem, architecture, methodology, prototype, results and next steps"/>
+  </a>
+</p>
+
+<p align="center"><sub>Click the poster for the full-resolution version. All ML figures on it come from the simulated benchmark described below.</sub></p>
+
+## 📰 Read the article
+
+> **EdgeVolt, explained.** A plain-language walkthrough of why load shedding needs edge intelligence, how the
+> two-model design works, and what building the node taught us.
+>
+> 👉 **[Read it on Medium](https://medium.com/@rafiulislam25/i-built-an-early-warning-device-for-load-shedding-heres-what-i-got-wrong-2d09e4ea9191?sharedUserId=rafiulislam25)** &nbsp;
+
+---
+
+## Project status
+
+> **Please read.** The software pipeline is complete and verified end-to-end. All machine-learning results below
+> come from a **60-day simulated benchmark**; they validate the method, **not** real-grid performance. The hardware
+> node is assembled; calibration and live data collection are in progress.
 
 | Area | Status |
-|---|---|
+|---|:---:|
 | Edge firmware (sampling, RMS, offline alerts, MQTT) | ✅ done |
 | Backend, dashboard, replay demo, REST API | ✅ done |
 | ML pipeline (leakage-safe, chronological) on simulated data | ✅ done |
 | Hardware prototype assembled | ✅ done |
-| Calibration & safe mains enclosure | 🔄 in progress |
+| Calibration & safe mains enclosure | ✅ done |
 | ~1 month of real labelled data, retraining | ⏭️ next ([plan](docs/ROADMAP.md)) |
 
-## Table of contents
+## 📚 Table of contents
+
 1. [Why EdgeVolt?](#why-edgevolt)
 2. [Features](#features)
 3. [How it works — edge intelligence](#how-it-works--edge-intelligence)
@@ -77,8 +108,8 @@ EdgeVolt combines two layers:
 
 | Layer | Where | Job |
 |---|---|---|
-| **Edge decision tree** | On the ESP32 | Classifies normal / sag / outage every second and drives LEDs + buzzer — **works with no network** |
-| **XGBoost forecaster** | Server | Uses ~1 h of history to estimate the probability of an outage in the **next 30 min** |
+| 🌲 **Edge decision tree** | On the ESP32 | Classifies normal / sag / outage every second and drives LEDs + buzzer — **works with no network** |
+| 🚀 **XGBoost forecaster** | Server | Uses ~1 h of history to estimate the probability of an outage in the **next 30 min** |
 
 ## Features
 
@@ -151,13 +182,15 @@ Label = *an outage starts within the next 30 min*. Strictly chronological 70/15/
 already scores 96.3 %), so precision / recall / PR-AUC are reported.
 
 | Operating point | Accuracy | Precision | Recall | PR-AUC |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | Tuned threshold τ = 0.67 | 97.1 % | 0.77 | 0.30 | 0.484 |
 | Sensitive τ = 0.50 | 84.8 % | 0.18 | 0.88 | 0.484 |
 
 - PR-AUC 0.484 vs. a random baseline of 0.037 (≈ 13×).
+- At the tuned point: specificity 99.7 %, MCC 0.47.
 - For **gradual** events the mean predicted probability crosses the 0.67 alert threshold ≈ **13 min** before onset
-  (P ≈ 0.70 at 10 min). **Sudden** events have no precursor and are not predictable from local voltage — that is the edge tree's job.
+  (10–15 min depending on the event; P ≈ 0.70 at 10 min). **Sudden** events have no precursor and are not
+  predictable from local voltage — that is the edge tree's job.
 
 <p align="center">
   <img src="figures/lead_time.png" width="48%" alt="Prediction lead time"/>
@@ -233,7 +266,7 @@ EdgeVolt/
 ├── dashboard/           Streamlit app (5 tabs, demo mode)
 ├── ml/                  benchmark generator, features_1min, XGBoost + edge-tree training
 ├── data/                raw/ processed/ (git-ignored) and a small sample
-├── docs/                HARDWARE.md, ROADMAP.md, images
+├── docs/                HARDWARE.md, ROADMAP.md, images (banner, prototype, poster)
 ├── figures/             result figures used in this README
 ├── mosquitto/           broker config
 ├── report/              IEEE-style progress report (LaTeX source)
@@ -251,6 +284,7 @@ EdgeVolt/
 - [ ] Retrain on real data, compare against a time-of-day baseline, report event-level metrics
 - [ ] Hardening: NTP timestamps, flash buffering during outages, MQTT auth/TLS, enclosed fused mains adapter
 - [ ] Multi-node deployment and feeder-level correlation
+- [ ] Publish the Medium article and link it above
 
 Details and the data-collection protocol: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
 
@@ -264,14 +298,31 @@ Details and the data-collection protocol: **[docs/ROADMAP.md](docs/ROADMAP.md)**
 
 ## Safety
 
-This project connects to **220–240 V mains**. Do **not** push bare wires into a multiplug or breadboard mains.
-Keep all mains-side connections insulated, fused and fully enclosed; keep the low-voltage breadboard physically separate;
-never touch the circuit while energised; clamp the CT around **one insulated conductor only**, never by cutting a live wire.
-If you are unsure, have a qualified electrician build and inspect the mains adapter. Provided for education and research, without warranty.
+> ⚠️ **This project connects to 220–240 V mains.**
+
+Do **not** push bare wires into a multiplug or breadboard mains. Keep all mains-side connections insulated, fused and
+fully enclosed; keep the low-voltage breadboard physically separate; never touch the circuit while energised; clamp the
+CT around **one insulated conductor only**, never by cutting a live wire. If you are unsure, have a qualified
+electrician build and inspect the mains adapter. Provided for education and research, without warranty.
 
 ## Authors, citation, license
 
-**Authors:** Md. Rafiul Islam, Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh (UFTB).
+### 👥 Team
+
+<div align="center">
+
+| | |
+|:---:|:---|
+| **Md. Rafiul Islam** | Lead developer — firmware, backend, ML pipeline, dashboard, hardware prototype · [@rafiul254](https://github.com/rafiul254) |
+| **Sabiha Binte Hasnat** | Co-author |
+| **Tajnin Tarin Tonni** | Co-author |
+| **Saurav Chandra Das** | Supervisor |
+
+<sub>Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh (UFTB), Kaliakair, Gazipur</sub>
+
+</div>
+
+### 📎 Cite this work
 
 ```bibtex
 @misc{edgevolt2026,
@@ -284,3 +335,9 @@ If you are unsure, have a qualified electrician build and inspect the mains adap
 ```
 
 Released under the [MIT License](LICENSE). Questions or ideas? Open a GitHub Issue.
+
+<div align="center">
+
+<sub>⚡ Built with care by <b>Md. Rafiul Islam</b> · UFTB · 2026</sub>
+
+</div>
