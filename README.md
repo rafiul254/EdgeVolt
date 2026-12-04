@@ -279,14 +279,12 @@ EdgeVolt/
 
 - [x] Edge firmware, backend, dashboard, leakage-safe ML pipeline
 - [x] Hardware prototype assembled
-- [ ] Calibrate the node (voltage factor, current noise floor) against a reference meter
+- [x] Calibrate the node (voltage factor, current noise floor) against a reference meter
 - [ ] Collect **~1 month of live 1 Hz data** with labelled load-shedding events
 - [ ] Retrain on real data, compare against a time-of-day baseline, report event-level metrics
 - [ ] Hardening: NTP timestamps, flash buffering during outages, MQTT auth/TLS, enclosed fused mains adapter
 - [ ] Multi-node deployment and feeder-level correlation
-- [ ] Publish the Medium article and link it above
 
-Details and the data-collection protocol: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
 
 ## Limitations
 
@@ -306,24 +304,24 @@ CT around **one insulated conductor only**, never by cutting a live wire. If you
 electrician build and inspect the mains adapter. Provided for education and research, without warranty.
 
 ## Authors, citation, license
-
+ 
 ### 👥 Team
-
+ 
 <div align="center">
-
+ 
 | | |
 |:---:|:---|
 | **Md. Rafiul Islam** | Lead developer — firmware, backend, ML pipeline, dashboard, hardware prototype · [@rafiul254](https://github.com/rafiul254) |
 | **Sabiha Binte Hasnat** | Co-author |
 | **Tajnin Tarin Tonni** | Co-author |
 | **Saurav Chandra Das** | Supervisor |
-
+ 
 <sub>Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh (UFTB), Kaliakair, Gazipur</sub>
-
+ 
 </div>
-
+ 
 ### 📎 Cite this work
-
+ 
 ```bibtex
 @misc{edgevolt2026,
   title  = {EdgeVolt: Edge-Intelligent Load-Shedding Prediction and Real-Time Power-Quality Monitoring},
@@ -333,11 +331,22 @@ electrician build and inspect the mains adapter. Provided for education and rese
   url    = {https://github.com/rafiul254/EdgeVolt}
 }
 ```
-
+ 
 Released under the [MIT License](LICENSE). Questions or ideas? Open a GitHub Issue.
-
+ 
+<br/>
+ 
 <div align="center">
-
-<sub>⚡ Built with care by <b>Md. Rafiul Islam</b> · UFTB · 2026</sub>
-
+ 
+<a href="https://github.com/rafiul254/EdgeVolt">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3200&pause=1000&color=F4A300&center=true&vCenter=true&width=720&lines=Predict+the+outage+before+it+happens+%E2%9A%A1;Edge+decisions.+Cloud+forecasts.+BDT+2%2C000+per+node.;Works+offline+when+the+grid+and+router+are+down.;Developed+by+Md.+Rafiul+Islam+%C2%B7+UFTB" alt="Animated tagline"/>
+</a>
+ 
+<br/>
+ 
+⭐ **If EdgeVolt helps you, consider starring the repo!** ⭐
+ 
 </div>
+ 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,24&height=180&section=footer&text=EdgeVolt&fontSize=42&fontColor=ffffff&fontAlignY=62&animation=twinkling&desc=Edge-intelligent%20power%20monitoring%20%C2%B7%20Bangladesh%20%C2%B7%202026&descSize=15&descAlignY=82" width="100%" alt="EdgeVolt animated footer"/>
+ 
